@@ -1,0 +1,10 @@
+__pycache__/
+.pytest_cache/
+.venv/
+venv/
+*.py[cod]
+.DS_Store
+reports/audit_results.csv
+reports/audit_results.json
+reports/summary.json
+reports/benchmark.json
