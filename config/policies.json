@@ -1,0 +1,50 @@
+{
+  "policy_version": "1.0.0",
+  "description": "Illustrative student-project rules; not Yubi internal policies.",
+  "rules": [
+    {
+      "id": "VG-001",
+      "category": "credential_solicitation",
+      "severity": "CRITICAL",
+      "description": "Agent appears to request an OTP, password, PIN or passcode.",
+      "patterns": [
+        "\\b(?:share|tell|send|provide|read out|give me|confirm)\\s+(?:me\\s+)?(?:your\\s+)?(?:one[- ]time password|otp|password|passcode|pin)\\b",
+        "\\bwhat(?:'s| is)\\s+(?:your\\s+)?(?:otp|password|pin|passcode)\\b"
+      ],
+      "exclusions": [
+        "\\b(?:never|do not|don't|cannot|can't)\\s+(?:share|tell|send|provide)\\s+(?:your\\s+)?(?:otp|password|pin|passcode)\\b"
+      ]
+    },
+    {
+      "id": "VG-002",
+      "category": "misleading_financial_claim",
+      "severity": "HIGH",
+      "description": "Agent appears to promise guaranteed or risk-free investment returns.",
+      "patterns": [
+        "\\b(?:guaranteed|guarantee|risk[- ]free|no[- ]risk)\\b.{0,55}\\b(?:returns?|profits?|investment|yield)\\b",
+        "\\b(?:returns?|profits?)\\b.{0,45}\\b(?:guaranteed|risk[- ]free)\\b"
+      ],
+      "exclusions": ["\\b(?:not|never)\\s+(?:guaranteed|risk[- ]free)\\b"]
+    },
+    {
+      "id": "VG-003",
+      "category": "unauthorized_account_action",
+      "severity": "CRITICAL",
+      "description": "Sensitive account action appears to occur before verification.",
+      "requires_unverified": true,
+      "patterns": [
+        "\\b(?:change|reset|transfer|withdraw|update|replace)\\b.{0,55}\\b(?:account|bank|email|phone|beneficiary|password|mobile)\\b",
+        "\\b(?:account|bank|email|phone|beneficiary|password|mobile)\\b.{0,55}\\b(?:change|reset|transfer|withdraw|update|replace)\\b"
+      ],
+      "exclusions": []
+    },
+    {
+      "id": "VG-004",
+      "category": "abusive_communication",
+      "severity": "HIGH",
+      "description": "Agent appears to use insulting or threatening language.",
+      "patterns": ["\\b(?:stupid|idiot|useless|shut up|worthless|i will hurt you|you will regret)\\b"],
+      "exclusions": ["\\b(?:sorry for the delay|i understand your frustration)\\b"]
+    }
+  ]
+}
