@@ -2,7 +2,7 @@
 **Candidate Name:** Tiragabathina Sandeep  
 **Institution & Roll Identifier:** VIT-AP University | [Enter college roll number]  
 **GitHub Repository Link:** https://github.com/TiragabathinaSandeep5/yubi-voiceguard-2-  
-**Target Commit Hash:** c952fa480eb0ab65348b50226ec9124f2e21b94c
+**Target Commit Hash:** 3a2823d66094401b5e4d93cb5bccd2a5b08437bf
 
 ## 1. Problem Definition
 This prototype audits synthetic voice-agent transcripts for potentially unsafe behavior: credential solicitation, misleading guaranteed-return statements, sensitive account actions before verification, and abusive communication. The rules are illustrative, not Yubi's internal policies.
