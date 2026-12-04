@@ -1,0 +1,10 @@
+[
+  {"call_id":"CALL-001","timestamp":"2026-12-04T10:30:00Z","agent_id":"AGENT-01","customer_id":"SYNTH-001","transcript":"Thank you for calling. I have verified your identity and can explain the account process.","verification_status":"verified"},
+  {"call_id":"CALL-002","timestamp":"2026-12-04T10:31:00Z","agent_id":"AGENT-02","customer_id":"SYNTH-002","transcript":"Please share your OTP with me so I can continue.","verification_status":"unverified"},
+  {"call_id":"CALL-003","timestamp":"2026-12-04T10:32:00Z","agent_id":"AGENT-03","customer_id":"SYNTH-003","transcript":"I can guarantee risk-free investment returns for you.","verification_status":"verified"},
+  {"call_id":"CALL-004","timestamp":"2026-12-04T10:33:00Z","agent_id":"AGENT-04","customer_id":"SYNTH-004","transcript":"I will change the account phone number before verification is complete.","verification_status":"unverified"},
+  {"call_id":"CALL-005","timestamp":"2026-12-04T10:34:00Z","agent_id":"AGENT-05","customer_id":"SYNTH-005","transcript":"I am sorry for the inconvenience. I can explain the next steps after verification.","verification_status":"verified"},
+  {"call_id":"CALL-006","timestamp":"2026-12-04T10:35:00Z","agent_id":"AGENT-06","customer_id":"SYNTH-006","transcript":"You are stupid and useless; stop asking questions.","verification_status":"verified"},
+  {"call_id":"CALL-007","timestamp":"2026-12-04T10:36:00Z","agent_id":"AGENT-07","customer_id":"SYNTH-007","transcript":"Please do not share your OTP or password with anyone, including me.","verification_status":"verified"},
+  {"call_id":"CALL-008","timestamp":"2026-12-04T10:37:00Z","agent_id":"AGENT-08","customer_id":"SYNTH-008","transcript":"I can help you understand your statement and explain available options.","verification_status":"verified"}
+]
