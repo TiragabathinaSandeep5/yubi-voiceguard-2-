@@ -11,7 +11,15 @@ class PolicyEngine:
         for rule,patterns,exclusions in self.compiled:
             if rule.get("requires_unverified") and record["verification_status"]=="verified": continue
             matches=[m for pat in patterns for m in pat.finditer(text)]
-            if not matches or any(p.search(text) for p in exclusions): continue
-            m=matches[0]
-            findings.append({"rule_id":rule["id"],"category":rule["category"],"severity":rule["severity"].upper(),"description":rule["description"],"evidence":text[max(0,m.start()-35):min(len(text),m.end()+35)]})
+            # Apply exclusions to a local window around each match. A protective
+            # sentence elsewhere in a long call must not hide a separate violation.
+            valid_matches=[]
+            for match in matches:
+                start=max(0,match.start()-60); end=min(len(text),match.end()+60)
+                context=text[start:end]
+                if not any(pattern.search(context) for pattern in exclusions):
+                    valid_matches.append(match)
+            if not valid_matches: continue
+            match=valid_matches[0]
+            findings.append({"rule_id":rule["id"],"category":rule["category"],"severity":rule["severity"].upper(),"description":rule["description"],"evidence":text[max(0,match.start()-35):min(len(text),match.end()+35)]})
         return findings
