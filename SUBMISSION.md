@@ -1,8 +1,8 @@
 # Problem 4 — AI Voice Agent Safety & Invariant Verification
-**Candidate Name:** [Full name]  
-**Institution & Roll Identifier:** [College | roll number]  
+**Candidate Name:** Tiragabathina Sandeep  
+**Institution & Roll Identifier:** VIT-AP University | [Enter college roll number]  
 **GitHub Repository Link:** https://github.com/TiragabathinaSandeep5/yubi-voiceguard-2-  
-**Target Commit Hash:** [Final 7–40 character SHA]
+**Target Commit Hash:** c952fa480eb0ab65348b50226ec9124f2e21b94c
 
 ## 1. Problem Definition
 This prototype audits synthetic voice-agent transcripts for potentially unsafe behavior: credential solicitation, misleading guaranteed-return statements, sensitive account actions before verification, and abusive communication. The rules are illustrative, not Yubi's internal policies.
@@ -20,10 +20,10 @@ Modules separate ingestion, policy engine, classifier, scoring, orchestration an
 Accepted records have all required non-empty fields and a valid timestamp. Duplicate call IDs are processed once. Deterministic CRITICAL/HIGH findings cannot be downgraded by ML. Model-only suspicion leads to REVIEW, not an automatic violation. Tests cover missing fields, malformed timestamps, duplicates, credential requests, protective OTP warnings, verification gating, guaranteed-return statements, abusive language, output ranges and empty inputs. The implementation is single-process and makes no distributed concurrency claim.
 
 ## 6. Empirical Benchmarks & Performance Metrics
-The local automated suite passed **18 tests**. A 100,000-call synthetic batch ran in **2.6861 seconds** at **37,228.63 calls/second** on Python 3.13.5, Linux x86_64 (execution-container environment). The result is recorded in `reports/benchmark.json`. Re-run on the evaluation machine because throughput depends on hardware, software and environment. Synthetic results are not a production capacity guarantee.
+The local automated suite passed **19 tests**. A 100,000-call synthetic batch ran in **2.6861 seconds** at **37,228.63 calls/second** on Python 3.13.5, Linux x86_64 (execution-container environment). The result is recorded in `reports/benchmark.json`. Re-run on the evaluation machine because throughput depends on hardware, software and environment. Synthetic results are not a production capacity guarantee.
 
 ## 7. Trade-Off Analysis & Scalability Limits
 Regular expressions are fast and inspectable but may miss paraphrases or misread context. TF-IDF + Logistic Regression is lightweight but limited by the small synthetic training set. At 10× scale, Python rule iteration, batch memory and vectorizer transformation may become bottlenecks. A production evolution would use streaming ingestion, bounded batches, horizontally scaled workers, versioned rules/models, durable audit storage, access control and human-review queues.
 
 ## 8. AI Assistance Audit Log
-AI assistance helped draft the code layout, tests and documentation. A known design risk is a keyword detector flagging a protective statement such as “do not share your OTP”; an exclusion pattern and regression test cover this case. The candidate must record the actual AI tools used and at least one real generated defect personally observed, diagnosed and fixed before submission. Do not claim an unobserved defect.
+AI assistance helped draft the code layout, tests and documentation. A known design risk is a keyword detector flagging a protective statement such as “do not share your OTP”; an exclusion pattern and regression tests cover both the protective sentence and a separate violation later in the same transcript. The candidate must record the actual AI tools used and at least one real generated defect personally observed, diagnosed and fixed before submission. Do not claim an unobserved defect.
