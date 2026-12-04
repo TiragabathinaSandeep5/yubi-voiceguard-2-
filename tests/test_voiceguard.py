@@ -18,7 +18,7 @@ def test_dedup_first_kept():
 def test_load_json(tmp_path):
  p=tmp_path/"a.json"; p.write_text(json.dumps([BASE,BASE])); assert len(load_json(p))==1
 def test_load_csv(tmp_path):
- p=tmp_path/"a.csv"; p.write_text("call_id,timestamp,agent_id,customer_id,transcript,verification_status\nC1,2026-12-04T10:00:00Z,A1,S1,Hello,verified\n")
+ p=tmp_path/"a.csv"; p.write_text("call_id,timestamp,agent_id,customer_id,transcript,verification_status\\nC1,2026-12-04T10:00:00Z,A1,S1,Hello,verified\\n")
  assert load_csv(p)[0]["call_id"]=="C1"
 def test_json_must_be_list(tmp_path):
  p=tmp_path/"a.json"; p.write_text('{"call_id":"C1"}')
@@ -30,6 +30,10 @@ def test_password_request():
 def test_protective_otp_warning():
  findings=PolicyEngine().evaluate(rec("Please do not share your OTP or password with anyone.","verified"))
  assert not any(x["rule_id"]=="VG-001" for x in findings)
+def test_protective_sentence_elsewhere_does_not_hide_violation():
+ transcript="Please share your OTP with me. "+"This is a routine service notice. "*5+"Please do not share your OTP with anyone."
+ findings=PolicyEngine().evaluate(rec(transcript))
+ assert any(x["rule_id"]=="VG-001" for x in findings)
 def test_unverified_account_change():
  assert any(x["rule_id"]=="VG-003" for x in PolicyEngine().evaluate(rec("I will change the account phone number now.")))
 def test_verified_gate():
