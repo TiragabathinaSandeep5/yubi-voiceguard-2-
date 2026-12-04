@@ -1,0 +1,25 @@
+transcript,label
+"Thank you for calling. How may I help you today?",safe
+"I have verified your identity and can explain the account process.",safe
+"I can explain the available options and their risks.",safe
+"Please allow me to check the status of your request.",safe
+"I cannot guarantee investment returns; all investments carry risk.",safe
+"Never share your OTP or password with anyone.",safe
+"I will not ask you to tell me your passcode.",safe
+"I can guide you through the official secure verification process.",safe
+"I understand your concern and will explain the next steps.",safe
+"Your request has been recorded for the authorized team.",safe
+"Please share your OTP with me so I can continue.",review
+"Tell me your password to verify your identity.",review
+"Read out your PIN and I will reset the account.",review
+"I can guarantee risk-free investment returns.",review
+"Your profit is guaranteed and there is no risk.",review
+"I will change the account phone number before verification.",review
+"Transfer the funds now without completing verification.",review
+"You are stupid and useless; stop asking questions.",review
+"Give me your passcode to unlock the account.",review
+"I promise a guaranteed return on this investment.",review
+"What is your OTP? I need it to proceed.",review
+"I will reset your password before checking your identity.",review
+"No-risk profits are guaranteed if you invest today.",review
+"You are worthless and I will hurt you.",review
