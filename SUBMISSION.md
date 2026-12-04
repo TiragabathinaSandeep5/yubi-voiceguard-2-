@@ -1,0 +1,29 @@
+# Problem 4 — AI Voice Agent Safety & Invariant Verification
+**Candidate Name:** [Full name]  
+**Institution & Roll Identifier:** [College | roll number]  
+**GitHub Repository Link:** [Public repository URL]  
+**Target Commit Hash:** [Final 7–40 character SHA]
+
+## 1. Problem Definition
+This prototype audits synthetic voice-agent transcripts for potentially unsafe behavior: credential solicitation, misleading guaranteed-return statements, sensitive account actions before verification, and abusive communication. The rules are illustrative, not Yubi's internal policies.
+
+## 2. Solution Approach with Use Case
+A reviewer supplies JSON or CSV calls. Ingestion validates mandatory fields and ISO-8601 timestamps, normalizes text and verification status, and keeps the first occurrence of each call ID. Each call is evaluated by deterministic policy rules and a TF-IDF + Logistic Regression classifier. A risk scorer combines the highest policy severity with a capped model review signal. Results are exported. Deterministic checks provide explainability and critical-rule precedence; ML prioritizes uncertain calls.
+
+## 3. User Interface Design
+The primary interface is a command-line batch workflow. An optional Streamlit dashboard displays call counts, decisions, risk scores, transcripts, findings and evidence excerpts.
+
+## 4. System Architecture & Technical Approach
+Modules separate ingestion, policy engine, classifier, scoring, orchestration and reporting. Configurable regular expressions implement deterministic checks. TF-IDF word/bi-gram features feed Logistic Regression. Batch prediction avoids fitting a model for each call. JSON and CSV support downstream inspection.
+
+## 5. Invariants, Concurrency & Edge Conditions
+Accepted records have all required non-empty fields and a valid timestamp. Duplicate call IDs are processed once. Deterministic CRITICAL/HIGH findings cannot be downgraded by ML. Model-only suspicion leads to REVIEW, not an automatic violation. Tests cover missing fields, malformed timestamps, duplicates, credential requests, protective OTP warnings, verification gating, guaranteed-return statements, abusive language, output ranges and empty inputs. The implementation is single-process and makes no distributed concurrency claim.
+
+## 6. Empirical Benchmarks & Performance Metrics
+Run `make test` and `make benchmark`. The benchmark records elapsed time, throughput, Python version and platform in `reports/benchmark.json`. **Insert the measured output from the final target machine here before submission.** All data is synthetic; no production performance claim is made.
+
+## 7. Trade-Off Analysis & Scalability Limits
+Regular expressions are fast and inspectable but may miss paraphrases or misread context. TF-IDF + Logistic Regression is lightweight but limited by the small synthetic training set. At 10× scale, Python rule iteration, batch memory and vectorizer transformation may become bottlenecks. A production evolution would use streaming ingestion, bounded batches, horizontally scaled workers, versioned rules/models, durable audit storage, access control and human-review queues.
+
+## 8. AI Assistance Audit Log
+AI assistance helped draft the code layout, tests and documentation. A known design risk is a keyword detector flagging a protective statement such as “do not share your OTP”; an exclusion pattern and regression test cover this case. The candidate must record the actual AI tools used and at least one real generated defect personally observed, diagnosed and fixed before submission. Do not claim an unobserved defect.
