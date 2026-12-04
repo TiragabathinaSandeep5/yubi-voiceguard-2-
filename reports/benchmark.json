@@ -1,0 +1,11 @@
+{
+  "calls_processed": 100000,
+  "elapsed_seconds": 2.6861,
+  "calls_per_second": 37228.63,
+  "synthetic_risk_fraction": 0.1,
+  "environment": {
+    "python": "3.13.5",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "note": "Measured in the assistant's execution container on 2026-12-04; synthetic local benchmark, not a production capacity guarantee. Re-run on the evaluation machine."
+}
